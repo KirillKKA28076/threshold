@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПОРОГ • Редактор</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="editor.css">
+</head><body>
+<header><strong>◩ &nbsp; ПОРОГ <b>/ STUDIO</b></strong>
+<button id="undo" title="Ctrl Z">↶</button><button id="redo" title="Ctrl Y">↷</button>
+<button id="save">Сохранить</button><button id="export">Экспорт JSON</button>
+<button id="open">Импорт</button><input id="file" type="file" accept=".json" hidden>
+<button id="test">▶ &nbsp; Играть</button>
+<a href="index.html">В меню ↗</a></header>
+<aside>
+<h2>Сцена</h2>
+<select id="zone"></select>
+<label>Сид <input id="seed" type="number" min="0" max="9999999"></label>
+<button id="generate">Пересоздать окружение</button>
+<h2>Слои <b id="count"></b></h2>
+<div id="layers"></div>
+<h2>Библиотека</h2>
+<input id="search" placeholder="Поиск по названию">
+<div id="assets"></div>
+</aside>
+<main><canvas id="view"></canvas>
+<div id="bar"><span id="stats"></span><button id="reset">К старту</button><button id="snap">Сетка 0.25 м</button></div>
+<div id="status">ЛКМ • выбрать и переместить &nbsp; ПКМ • обзор &nbsp; WASD • полёт &nbsp; Q/E • высота</div>
+</main>
+<aside>
+<h2>Инспектор</h2><section id="inspect"></section>
+<h2>Карта узла</h2>
+<canvas id="mini" width="300" height="300"></canvas>
+<p>Клик меняет стену. Shift + клик ставит точку старта. Бирюзовый маркер показывает камеру.</p>
+<h2>Освещение</h2>
+<label>Экспозиция<input type="range" id="light" min=".15" max="1.8" step=".05"></label>
+<label>Туман<input type="color" id="fog"></label>
+<button id="shot">Снимок PNG</button>
+</aside>
+<script src="src/world.js"></script><script src="src/sim.js"></script>
+<script src="src/mesh.js"></script><script src="src/art.js"></script><script src="src/props.js"></script>
+<script src="src/scene.js"></script><script src="src/engine.js"></script>
+<script src="src/project.js"></script><script src="src/editor.js"></script>
+</body></html>

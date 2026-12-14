@@ -226,8 +226,8 @@ class Engine {
   }
   render(camera,env,staticMesh,dynamicMesh,t,quality=1){
     const gl=this.gl,c=gl.canvas,u=this.u,{x,y,z,yaw,pitch,fov}=camera;
-    const scale=Math.min(devicePixelRatio,1600/innerWidth)*quality;
-    const w=Math.round(innerWidth*scale),h=Math.round(innerHeight*scale);
+    const scale=Math.min(devicePixelRatio,1600/c.clientWidth)*quality;
+    const w=Math.max(1,Math.round(c.clientWidth*scale)),h=Math.max(1,Math.round(c.clientHeight*scale));
     if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
     const sky=env.fog,rgb=[sky>>16&255,sky>>8&255,sky&255].map(a=>a/255);
     gl.clearColor(...rgb,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);

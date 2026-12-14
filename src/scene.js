@@ -106,6 +106,22 @@ const Scene=(()=>{
         if(id===10&&i%3===0&&j%3===0)m.box(x,1.56,z,.065,3.12,.065,0xffd49a,4)
       }
     }
+    const theme=v.theme??[0,8,9,1,7,10,1,6,10,5,11][id],pool=Props.themes[theme];
+    const decor=World.rng(seed+id*9181);
+    for(let z=1;z<=13;z++)for(let x=1;x<=13;x++){
+      if(n.grid[z][x]||decor()>(id>=11?.6:.18)||x===7||z===7)continue;
+      const side=World.dirs.findIndex(([a,b])=>n.grid[z+b][x+a]);
+      if(side<0)continue;
+      const [a,b]=World.dirs[side],X=(x+a*.35)*unit,Z=(z+b*.35)*unit;
+      m.pose(X,0,Z,side*Math.PI/2);
+      Props.make(m,pool[Math.floor(decor()*pool.length)],Math.floor(decor()*8));
+      m.shadows.push([X,Z,.72,.52])
+    }
+    for(const e of n.entities||[]){
+      m.pose(e.x,e.y,e.z,e.angle,e.scale);m.tint=e.tint;
+      Props.make(m,e.kind,e.variant);m.tint=null;
+      m.shadows.push([e.x,e.z,e.scale*.65,e.scale*.5])
+    }
     return m
   }
   function animated(s,p,t){
@@ -116,7 +132,7 @@ const Scene=(()=>{
     for(let a of n.items){
       if(dist(p,a)>19)continue;
       m.pose(a.x,0,a.z,['shard','core'].includes(a.type)?t:0,a.type==='core'?1.72:1);
-      Art.item(m,a.type,t);
+      Art.item(m,a.type==='record'?'radio':a.type,t);
       if(a.type!=='radio')m.oval(0,.59+Math.sin(t*2+a.x)*.063,0,.031,.031,.031,0xffe6a3,4,4)
     }
     for(let a of n.mobs){
@@ -140,3 +156,5 @@ const Scene=(()=>{
   }
   return {menu,level,animated}
 })();
+
+if(typeof module!=='undefined')module.exports=Scene;

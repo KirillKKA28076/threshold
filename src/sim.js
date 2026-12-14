@@ -6,13 +6,16 @@ const Game = (W=>{
   const local=(s,p)=>all(s).filter(a=>a.zone===p.zone && a!==p && !a.dead);
   const effect=(p,k,t=0)=>p[k]>t;
   function create(seed=1){
-    const s={seed,time:0,players:{},nodes:[],anchor:null,shards:[],rep:0,end:0,seen:[0],path:[],text:'',chat:[],uid:500};
-    for(const z of zones){
+    const s={schemaVersion:2,survey:[],seed,time:0,players:{},nodes:[],anchor:null,shards:[],rep:0,end:0,seen:[0],path:[],text:'',chat:[],uid:500};
+    for(const z of zones.slice(0,W.baseCount))ensure(s,z.id);
+    return s
+  }
+  function ensure(s,id){
+      if(s.nodes[id])return s.nodes[id];
+      const z=zones[id],seed=s.seed;
       let {grid,portals,items}=W.generate(z.id,seed);
       let mobs=z.mobs.map((kind,i)=>monster(kind,[3,11,3][i],[3,5,11][i]));
-      s.nodes.push({id:z.id,grid,items,portals,mobs,st:100,phase:0,bases:[],notes:[],scents:[],hostile:false,rev:0,broken:[],next:7200});
-    }
-    return s
+      return s.nodes[id]={id:z.id,grid,items,portals,mobs,entities:[],st:100,phase:0,bases:[],notes:[],scents:[],hostile:false,rev:0,broken:[],next:7200}
   }
   function monster(kind,x,z){return {...pos(x,z),kind,home:pos(x,z),hit:0,stun:0,gone:0,yaw:0,alert:false}}
   function addPlayer(s,id,name,role){
@@ -27,7 +30,7 @@ const Game = (W=>{
   const load=p=>Object.values(p.bag).reduce((a,b)=>a+b,0);
   function tell(p,s,text,duration=3){p.msg=text;p.until=s.time+duration;p.beep++}
   function broadcast(s,text){all(s).forEach(p=>tell(p,s,text,5))}
-  function solid(n,x,z){return n.grid[cell(z)]?.[cell(x)]!==0}
+  function solid(n,x,z){return n.grid[cell(z)]?.[cell(x)]!==0||!!n.entities?.some(o=>o.solid&&o.y<1.6&&Math.hypot(x-o.x,z-o.z)<o.scale*.42)}
   function clear(n,p,q){
     const l=Math.ceil(dist(p,q)/.35);
     for(let i=1;i<l;i++)if(solid(n,p.x+(q.x-p.x)*i/l,p.z+(q.z-p.z)*i/l))return false;
@@ -65,14 +68,29 @@ const Game = (W=>{
   }
   function noise(n,p,v){p.noise=100;n.st=clamp(n.st-v)}
   function travel(s,p,to){
-    const old=p.zone, node=s.nodes[to], back=node.portals.find(o=>o.to===old);
-    if(back){
+    const old=p.zone, node=ensure(s,to), back=node.portals.find(o=>o.to===old);
+    if(back&&back.dir<4){
       const [x,z]=dirs[back.dir];p.x=back.x-x*2.7;p.z=back.z-z*2.7;p.yaw=Math.atan2(-x,z);
       s.path.push(to+'-'+back.dir);
     }else Object.assign(p,pos(7,11),{yaw:0});
     p.zone=to;p.blink=s.time+.65;p.inv=s.time+4;p.action=null;
     if(!s.seen.includes(to))s.seen.push(to);
     tell(p,s,zones[to].name+'  ·  '+W.kinds[zones[to].type]+' узел')
+  }
+  function surveyTask(s,n){
+    const members=all(s).filter(a=>!a.dead&&a.zone===n.id);
+    const [text,ready]=[
+      ['Поставьте Якорь у архива',s.anchor?.zone===n.id&&dist(s.anchor,pos(7,7))<4],
+      ['Выключите все фонари в узле',members.every(a=>!a.light)],
+      ['Подойдите тихо. Шум ниже 10',members.every(a=>a.noise<10)],
+      ['Поднимите рассудок отряда до 65%',members.every(a=>a.mind>=65)],
+      ['Соберите два металла',members.some(a=>a.bag.metal>=2)],
+      ['Изучите один из разрывов на востоке или севере',s.path.includes(n.id+'-0')||s.path.includes(n.id+'-1')],
+      ['Найдите электронику',members.some(a=>a.bag.chip>0)],
+      ['Оставьте заметку на карте',n.notes.length>0]
+    ][(n.id+s.seed)%8];
+    const log=['Здесь проверяли, сколько людей забудут своё имя.','В журнале голосов нет ни одного исходящего звонка.','Голос диспетчера принадлежит вам.','Колонию эвакуировали до её основания.','M.E.G. прятала координаты в шуме радио.','Проверьте тени. Одна из них отстаёт.','Сигнал идёт из соседней версии этой комнаты.','Вода запомнила номер вашей группы.'][Math.floor(n.id/8)%8];
+    return {text,ready,log}
   }
   function use(s,p,n,o){
     if(!o)return tell(p,s,'Подойдите ближе к предмету');
@@ -89,6 +107,14 @@ const Game = (W=>{
       if(!p.bag.food)return tell(p,s,'Манекен просит паёк');
       p.bag.food--;p.trade=s.time+10;
       let t=['resin','chip','key','salt'][Math.floor(s.time*17)%4];p.bag[t]++;return tell(p,s,'Получено • '+names[t])
+    }
+    if(o.type==='record'){
+      const task=surveyTask(s,n);
+      if(!task.ready)return tell(p,s,task.text,5);
+      s.survey.push(n.id);n.items.splice(n.items.indexOf(o),1);
+      n.st=100;p.mind=100;
+      n.items.push({...pos(7,7),type:['resin','chip','salt','key'][n.id%4],n:2,id:s.uid++});
+      broadcast(s,'Архив '+s.survey.length+' / '+W.total+' • '+task.log);return
     }
     if(o.type==='radio'){
       if(s.rep)return tell(p,s,'M.E.G. • Врата доступны. Мы запомнили ваши координаты.',5);
@@ -227,7 +253,9 @@ const Game = (W=>{
     if(m.gone>t||m.stun>t)return;
     if(m.gone){Object.assign(m,m.home);m.gone=0}
     const anchor=s.anchor?.zone===n.id?s.anchor:null;
-    const victim=group.reduce((a,b)=>dist(a,m)<dist(b,m)?a:b);
+    // Perception and memory are local to the creature, including interrupted pursuits.
+    const score=q=>dist(q,m)+(clear(n,m,q)?0:7)-(q.noise/28)-(q.light?1:0)-(m.lastId===q.id?2:0);
+    const victim=group.reduce((a,b)=>score(a)<score(b)?a:b);
     const d=dist(m,victim),sight=clear(n,m,victim);
     const lit=victim.light&&d<10&&sight&&((m.x-victim.x)*Math.sin(victim.yaw)-(m.z-victim.z)*Math.cos(victim.yaw))>d*.71;
     let goal=null,speed=[2.6,2.1,4.4,3.8,2,2.25][k];
@@ -245,6 +273,24 @@ const Game = (W=>{
     if(k===4&&n.hostile)goal=victim;
     if(k===5&&!victim.light&&(zones[n.id].light<.4||n.st<60||d<5))goal=victim;
     if(!goal&&anchor&&k!==4&&dist(m,anchor)<18)goal=anchor;
+    const pacified=(k===0&&(lit||(!victim.speed&&victim.noise<9)))||(k===3&&!victim.light)||(k===4&&!n.hostile);
+    if(goal&&goal!==m.home&&goal!==anchor&&goal!==n.bait&&(!sight&&goal===victim&&k!==2&&!loud))goal=null;
+    const threat=group.filter(q=>q.shield>t&&dist(m,q)<5).length;
+    if(threat&&k!==5&&k!==4){goal=m.home;m.fear=t+3}
+    if(m.fear>t)goal=m.home;
+    if(goal&&goal!==m.home&&goal!==n.bait){
+      m.memory??=[];
+      if(!m.memory.length||t-m.memory.at(-1).time>.8){
+        m.memory.push({x:goal.x,z:goal.z,time:t,cue:goal===anchor?'anchor':sight?'sight':'noise'});
+        if(m.memory.length>12)m.memory.shift()
+      }
+      m.lastId=victim.id;
+      if(k===2&&sight)n.call={...place(victim),time:t};
+    }
+    m.behaviour=goal===m.home?'retreat':goal?'pursue':'patrol';
+    const recall=m.memory?.at(-1);
+    if(!goal&&!pacified&&recall&&t-recall.time<7&&dist(recall,m)>.65){goal=recall;m.behaviour='search'}
+    if(!goal&&k===2&&n.call&&t-n.call.time<4){goal=n.call;m.behaviour='assist'}
     m.alert=!!goal&&goal!==m.home;
     if(!goal){
       if(k===1||k===4)return;
@@ -272,12 +318,12 @@ const Game = (W=>{
   function tick(s,inputs,dt){
     if(s.end)return;s.time+=dt;
     const t=s.time;
-    if((s.shards.length===3||s.rep)&&s.nodes[0].portals.length===4)
+    if((s.shards.length===3||s.rep)&&!s.nodes[0].portals.some(o=>o.to===10))
       s.nodes[0].portals.push({...pos(7,7),dir:4,to:10,fixed:true,type:'portal'});
     for(const p of all(s)){
       if(p.dead){
         if(t>=p.dead){
-          const home=s.anchor||s.nodes.flatMap(n=>n.bases.filter(b=>b.level>=3&&b.hp>0).map(b=>({...b,zone:n.id})))[0]||{...pos(7,12),zone:0};
+          const home=s.anchor||s.nodes.filter(Boolean).flatMap(n=>n.bases.filter(b=>b.level>=3&&b.hp>0).map(b=>({...b,zone:n.id})))[0]||{...pos(7,12),zone:0};
           Object.assign(p,place(home),{hp:100,mind:75,inv:t+6,dead:0,yaw:0,blink:t+.6});
           tell(p,s,'Возвращение • часть припасов потеряна')
         }
@@ -306,6 +352,7 @@ const Game = (W=>{
       }
     }
     for(const n of s.nodes){
+      if(!n)continue;
       const type=zones[n.id].type,group=all(s).filter(a=>a.zone===n.id&&!a.dead);
       n.notes=n.notes.filter(a=>!a.end||a.end>t);
       if(type===1){
@@ -314,11 +361,11 @@ const Game = (W=>{
       if(!group.length)continue;
       n.scents=n.scents.filter(a=>t-a.time<13).slice(0,48);
       n.st=clamp(n.st+dt*(.16-group.reduce((sum,p)=>sum+p.noise*.009+(p.light?.15:0),0)));
-      if(type===1&&(n.st<=25||n.next<t))shift(s,n);
+      if(!n.authored&&type===1&&(n.st<=25||n.next<t))shift(s,n);
       if(type===2&&n.st<25){if(n.mobs.length<6)n.mobs.push(monster(0,3,11));n.st=52}
       for(const m of n.mobs)think(s,n,m,group,dt)
     }
   }
-  return {create,addPlayer,tick,act,move,target,baseAt,load,clear,route,solid,clamp,all,local,shift};
+  return {ensure,surveyTask,create,addPlayer,tick,act,move,target,baseAt,load,clear,route,solid,clamp,all,local,shift};
 })(typeof require==='function'?require('./world.js'):World);
 if(typeof module!=='undefined')module.exports=Game;

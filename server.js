@@ -4,6 +4,7 @@ const {randomUUID,randomInt}=require('node:crypto');
 const game=require('./src/sim.js');
 const rooms=new Map();
 const files=new Map([['/','index.html'],['/index.html','index.html'],['/style.css','style.css']]);
+for(const f of ['editor.html','editor.css'])files.set('/'+f,f);
 for(const name of fs.readdirSync(path.join(__dirname,'src')))if(name.endsWith('.js'))files.set('/src/'+name,'src/'+name);
 for(const size of [1024,2048,4096,8192]){const name='assets/textures/surface-'+size+'.jpg';files.set('/'+name,name)}
 const mime={'.jpg':'image/jpeg','.html':'text/html','.css':'text/css','.js':'text/javascript'};

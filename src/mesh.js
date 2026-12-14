@@ -4,6 +4,10 @@ class Mesh {
   pose(x,y,z,a=0,scale=1){this.x=x;this.y=y;this.z=z;this.c=Math.cos(a);this.s=Math.sin(a);this.scale=scale;return this}
   point([x,y,z]){return [this.x+this.scale*(x*this.c-z*this.s),this.y+y*this.scale,this.z+this.scale*(x*this.s+z*this.c)]}
   tri(a,b,c,color,mat=0){
+    if(this.tint){
+      const tint=parseInt(this.tint.slice(1),16);
+      color=(((color>>16&255)*(tint>>16&255)/255)<<16)|(((color>>8&255)*(tint>>8&255)/255)<<8)|((color&255)*(tint&255)/255)
+    }
     const u=b[0]-a[0],v=b[1]-a[1],w=b[2]-a[2],i=c[0]-a[0],j=c[1]-a[1],k=c[2]-a[2];
     let x=v*k-w*j,y=w*i-u*k,z=u*j-v*i,l=Math.hypot(x,y,z)||1;
     const nx=(x*this.c-z*this.s)/l,nz=(x*this.s+z*this.c)/l;

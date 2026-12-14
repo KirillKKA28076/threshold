@@ -12,7 +12,8 @@ function menuFrame(t){
 }
 const {roles,names,zones,kinds,dist,tiers,costs,beasts,tips,unit}=World;
 const overlay=$('overlay'),panel=$('panel'),hud=$('hud'),ui=hud.getContext('2d');
-const slot='threshold.solo.v1';
+const studio=new URLSearchParams(location.search).has('studio');
+const slot='threshold.solo.v2';
 function read(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 function write(key,v){try{localStorage.setItem(key,JSON.stringify(v));return true}catch{return false}}
 const prefs={volume:.42,sens:1,quality:.9,bob:true,name:'Странник',...read('threshold.settings')};
@@ -37,7 +38,7 @@ function play(){
   screenName='play';overlay.hidden=true;$('menu').hidden=true;keys={};lock()
 }
 function save(){
-  if(state&&!room&&!state.end){saveError=!write(slot,state);lastSave=state.time}
+  if(!studio&&state&&!room&&!state.end){saveError=!write(slot,state);lastSave=state.time}
 }
 function menu(){
   save();
@@ -50,13 +51,13 @@ function pause(){
   save();
   show('pause',room?'Экспедиция':'Пауза','<p>'+(room?'Комната '+esc(room.code)+' • мир продолжает жить':saveError?'Не удалось сохранить в этом браузере':'Экспедиция сохранена в браузере')+'</p><div class="stack">'+
     btn('play','Вернуться','primary')+btn('guide','Полевой журнал')+btn('settings','Настройки')+
-    (!room?btn('restart','Новая экспедиция'):'')+btn('menu','Главное меню')+'</div>')
+    (!room?btn('restart','Новая экспедиция'):'')+btn('menu',studio?'Вернуться в редактор':'Главное меню')+'</div>')
 }
 function guide(){
   const controls=[['W A S D','Движение. Мышь или стрелки поворачивают камеру.'],['Shift / C','Бег и тихий шаг. Шум привлекает существ.'],['E','Подобрать, торговать, отдохнуть или пройти в разрыв.'],['F / X','Фонарь «Шахтёр» и вспышка.'],['1 / 2','Выпить миндальную воду или использовать аптечку.'],['3 / G','Импульс огнесоли или приманка для Ищейки.'],['Q / R','Способность роли и переносной Якорь. Нажмите R рядом, чтобы снять маяк.'],['B','Строить или улучшить базу. Стойте на месте до завершения.'],['Z / K','Пробить стену огнесолью или стабилизировать разрыв смолой. K применяет ключ у разрыва.'],['M / I','Карта с заметками и рюкзак.'],['Enter / Esc','Ближний чат и меню. В кооперативе время не останавливается.']];
   show('guide','Полевой журнал',
     '<p>От Лобби идите на север в Лес, на запад в Трубы, на восток через Склад к Океану. У каждого узла в центре ищите бирюзовый фрагмент. Соберите три и возвращайтесь в центр Лобби.</p>'+
-    '<p>Другой путь предлагает M.E.G. Отнесите пять образцов смолы к радио в Лобби. Разрыв в Ядро откроется в центре Лобби. Построенные Врата тоже ведут к Ядру.</p>'+
+    '<p>На карте Лобби к западу от центра есть пятый разрыв. За ним 1024 сектора с полевыми архивами. Выполните условие, затем активируйте терминал в центре. В каждом восьмом секторе западный разрыв возвращает в Лобби.</p><p>Другой путь предлагает M.E.G. Отнесите пять образцов смолы к радио в Лобби. Разрыв в Ядро откроется в центре Лобби. Построенные Врата тоже ведут к Ядру.</p>'+
     '<div class="list">'+controls.map(([k,t])=>'<kbd>'+k+'</kbd><span>'+t+'</span>').join('')+'</div>'+
     '<h3>Справочник наблюдений</h3>'+beasts.map((n,i)=>'<p><b>'+n+'</b> · '+tips[i]+'</p>').join('')+
     '<p>Якорь возвращает рассудок и служит точкой возрождения, но шумит и привлекает существ. В стабильных зонах базы постоянны, в нестабильных теряют прочность. В аномальных узлах можно поставить только Якорь.</p>'+
@@ -141,8 +142,8 @@ function mapView(){
   const known=a=>p.role===5||a.fixed||state.path.includes(n.id+'-'+a.dir);
   show('map',zones[n.id].name+'  /  '+kinds[zones[n.id].type].toLowerCase(),
     '<div class="maprow"><canvas id="map" width="510" height="510"></canvas><div><div class="tag">Детектор реальности</div>'+
-    '<p>Стабильность '+Math.ceil(n.st)+'% · '+state.seen.length+' из 11 узлов</p>'+
-    n.portals.map(a=>'<p><b>'+['Север','Восток','Юг','Запад','Центр'][a.dir]+'</b> — '+(known(a)?zones[a.to].name:'?')+'</p>').join('')+
+    '<p>Стабильность '+Math.ceil(n.st)+'% · '+state.seen.length+' из 1035 узлов</p>'+
+    n.portals.map(a=>'<p><b>'+['Север','Восток','Юг','Запад','Центр','Архивы'][a.dir]+'</b> — '+(known(a)?zones[a.to].name:'?')+'</p>').join('')+
     '<div class="meta">Оранжевый — проходы<br>Бирюзовый — цель<br>Белый — припасы</div>'+
     n.notes.map((a,i)=>'<p>'+(i+1)+'. '+esc(a.text)+'</p>').join('')+
     '<label>Заметка здесь<input maxlength="40" id="note"></label>'+btn('note','Поставить отметку')+'</div></div>'+
@@ -152,7 +153,7 @@ function mapView(){
     c.fillStyle=n.grid[z][x]?'#0c0c09':'#514c3b';c.fillRect(x*d,z*d,d-1,d-1)
   }
   const dot=(a,k,color)=>{c.fillStyle=color;c.beginPath();c.arc(f(a.x),f(a.z),k,0,Math.PI*2);c.fill()};
-  for(let a of n.items){const goal=['shard','core','radio'].includes(a.type);dot(a,goal?8:3,goal?'#78fce1':'#ded6bb')}
+  for(let a of n.items){const goal=['shard','core','radio','record'].includes(a.type);dot(a,goal?8:3,goal?'#78fce1':'#ded6bb')}
   for(let a of n.portals)dot(a,8,'#ff6320');
   if(state.anchor?.zone===n.id)dot(state.anchor,9,'#ffd44c');
   for(let a of n.bases)dot(a,10,'#98aaff');
@@ -169,7 +170,7 @@ function decide(){
 }
 function ending(){
   const [title,txt]=[[],['Обратная связь','Вы открыли Врата. В эфире M.E.G. уже звучат шесть новых позывных. На обороте очередной карты проступает ваше лицо.'],['По ту сторону','Вы ломаете последний осколок и слышите дождь на крыше родного дома. Впервые за много дней лампа над головой молчит.'],['Сеть помнит','Шесть пульсов слились в один. Вы стали новым узлом. В ваших коридорах никогда не погаснет свет.']][state.end];
-  if(!room)try{localStorage.removeItem(slot)}catch{}
+  if(!studio&&!room)try{localStorage.removeItem(slot)}catch{}
   show('ending',title,'<p>'+txt+'</p><div class="meta">'+state.seen.length+' узлов · '+Math.ceil(state.time/60)+' мин</div>'+row(btn('menu','В главное меню','primary')),false,'Конец экспедиции  /  0'+state.end)
 }
 document.addEventListener('click',e=>{
@@ -185,7 +186,7 @@ document.addEventListener('click',e=>{
     case 'settings':return settings();
     case 'guide':return guide();
     case 'back':return state?pause():menu();
-    case 'menu':return menu();
+    case 'menu':if(studio){location.href='editor.html';return}return menu();
     case 'play':return play();
     case 'heal':case 'drink':send(button.dataset.act);play();break;
     case 'drop':send('drop',i);if(room)play();else inventory();break;
@@ -259,7 +260,7 @@ function drawHUD(p,n,t){
     rect(0,0,w,h,'#0a0101df');label('СВЯЗЬ ПОТЕРЯНА',x,y,29,orange,'center');label('Возвращение через '+Math.ceil(p.dead-a)+' с',x,y+43,17,ivory,'center');return
   }
   const mainGoal=s.rep||s.shards.length===3;
-  const goal=n.id===10?'Коснитесь Ядра':mainGoal?'Войдите в Ядро в центре Лобби':p.contract&&!s.rep?'Смола для M.E.G.  '+p.bag.resin+' / 5':'Фрагменты Ядра  '+s.shards.length+' / 3';
+  const goal=n.id>=11?(s.survey.includes(n.id)?'Архив записан • '+s.survey.length+' / 1024':Game.surveyTask(s,n).text):n.id===10?'Коснитесь Ядра':mainGoal?'Войдите в Ядро в центре Лобби':p.contract&&!s.rep?'Смола для M.E.G.  '+p.bag.resin+' / 5':'Фрагменты Ядра  '+s.shards.length+' / 3';
   const pad=w<700?14:32;
   rect(pad,pad,3,42,orange);
   label('УЗЕЛ '+String(n.id).padStart(2,'0')+'   /   '+kinds[zones[n.id].type].toUpperCase(),pad+14,pad+10,11,ivory);
@@ -282,7 +283,7 @@ function drawHUD(p,n,t){
     const [u,v]=proj;if(v>78&&v<h-100)label(value,u,v,13,color,'center')
   };
   for(let o of n.items){
-    const d=dist(o,p),goal=['core','radio','shard'].includes(o.type);
+    const d=dist(o,p),goal=['core','radio','shard','record'].includes(o.type);
     if(p.scan>a||goal&&d<14||d<4.2&&d>2.36)marker(o,names[o.type]+' · '+Math.ceil(d)+' м',goal?aqua:ivory,goal?2.16:.83,p.scan>a)
   }
   for(let o of n.mobs)if(o.gone<=a&&(p.scan>a||o.kind===1||dist(p,o)<5))
@@ -336,8 +337,15 @@ function frame(ms){
   const camera={x:p.x,y:1.55+wobble,z:p.z,yaw:yaw+panic*Math.sin(t*2)*.025,pitch: pitch+panic*Math.sin(t)*.018,
     fov:1.17+panic*Math.sin(t*3)*.035,torch:p.light?1:0,flash:Math.max(0,(p.flash-a)*7),panic};
   const source=state.anchor?.zone===n.id?state.anchor:n.portals.reduce((q,b)=>dist(p,q)<dist(p,b)?q:b);
-  engine.render(camera,{...zone,h:p.zone===1?4.7:3.2,beacon:[source.x,source.z]},mesh,Scene.animated(state,p,t),t,prefs.quality);
+  engine.render(camera,{...zone,light:n.light??zone.light,fog:n.fog??zone.fog,h:p.zone===1?4.7:3.2,beacon:[source.x,source.z]},mesh,Scene.animated(state,p,t),t,prefs.quality);
   if(screenName==='play'){drawHUD(p,n,t);Sound.update(p,n,a)}
   requestAnimationFrame(frame)
 }
-menu();requestAnimationFrame(frame);
+menu();
+if(studio){
+  const scene=Project.validate(read(Project.slot));
+  state=Game.create(scene.seed);Project.apply(scene,state);
+  const a=Game.addPlayer(state,me,prefs.name,1);Object.assign(a,scene.spawn,{zone:scene.zone,msg:'Тест сцены • Esc для возврата в редактор'});
+  yaw=a.yaw;screenName='play';$('menu').hidden=true
+}
+requestAnimationFrame(frame);
