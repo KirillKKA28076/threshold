@@ -65,3 +65,6 @@ kbd{font-size:12px;letter-spacing:0;border:1px solid #f4edce42;padding:3px 6px;c
 .list kbd{text-align:center}
 @media(max-aspect-ratio:1/1){main{width:min(79vw,50vh)}nav{width:100%;min-width:0}#title{margin-bottom:5vh}.caption,header span{display:none}.maprow{display:block}#menu{background:linear-gradient(90deg,#090903de,#100c0470),linear-gradient(0deg,#08070595,transparent)}.grid{grid-template-columns:1fr}}
 @media(max-height:570px){main{top:52%;width:48vh}nav{gap:4px;min-width:240px}nav button{height:8vh;min-height:30px;font-size:14px}#title{margin-bottom:3vh}header,footer,.caption,#rec{font-size:10px}header svg{width:25px;height:21px}}
+#studio{position:absolute;left:var(--side);bottom:calc(var(--edge) + 35px);font:14px var(--mono);color:#e7daca;text-decoration:none}
+#studio:hover{color:var(--accent)}
+@media(max-height:650px){#studio{bottom:var(--edge);left:44vw}}

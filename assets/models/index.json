@@ -1,0 +1,2082 @@
+[
+  {
+    "file": "actors/role-0.glb",
+    "animated": true,
+    "vertices": 2304
+  },
+  {
+    "file": "actors/role-1.glb",
+    "animated": true,
+    "vertices": 2304
+  },
+  {
+    "file": "actors/role-2.glb",
+    "animated": true,
+    "vertices": 2304
+  },
+  {
+    "file": "actors/role-3.glb",
+    "animated": true,
+    "vertices": 2304
+  },
+  {
+    "file": "actors/role-4.glb",
+    "animated": true,
+    "vertices": 2304
+  },
+  {
+    "file": "actors/role-5.glb",
+    "animated": true,
+    "vertices": 2304
+  },
+  {
+    "file": "actors/entity-0.glb",
+    "animated": true,
+    "vertices": 5799
+  },
+  {
+    "file": "actors/entity-1.glb",
+    "animated": true,
+    "vertices": 2304
+  },
+  {
+    "file": "actors/entity-2.glb",
+    "animated": true,
+    "vertices": 2754
+  },
+  {
+    "file": "actors/entity-3.glb",
+    "animated": true,
+    "vertices": 1743
+  },
+  {
+    "file": "actors/entity-4.glb",
+    "animated": true,
+    "vertices": 1698
+  },
+  {
+    "file": "actors/entity-5.glb",
+    "animated": true,
+    "vertices": 9627
+  },
+  {
+    "file": "supplies/record.glb",
+    "animated": false,
+    "vertices": 1278
+  },
+  {
+    "file": "supplies/water.glb",
+    "animated": false,
+    "vertices": 384
+  },
+  {
+    "file": "supplies/med.glb",
+    "animated": false,
+    "vertices": 144
+  },
+  {
+    "file": "supplies/food.glb",
+    "animated": false,
+    "vertices": 108
+  },
+  {
+    "file": "supplies/salt.glb",
+    "animated": false,
+    "vertices": 360
+  },
+  {
+    "file": "supplies/key.glb",
+    "animated": false,
+    "vertices": 72
+  },
+  {
+    "file": "supplies/wood.glb",
+    "animated": false,
+    "vertices": 216
+  },
+  {
+    "file": "supplies/metal.glb",
+    "animated": false,
+    "vertices": 288
+  },
+  {
+    "file": "supplies/cloth.glb",
+    "animated": false,
+    "vertices": 108
+  },
+  {
+    "file": "supplies/chip.glb",
+    "animated": false,
+    "vertices": 360
+  },
+  {
+    "file": "supplies/resin.glb",
+    "animated": false,
+    "vertices": 360
+  },
+  {
+    "file": "supplies/shard.glb",
+    "animated": true,
+    "vertices": 1836
+  },
+  {
+    "file": "supplies/radio.glb",
+    "animated": false,
+    "vertices": 1278
+  },
+  {
+    "file": "supplies/core.glb",
+    "animated": true,
+    "vertices": 1836
+  },
+  {
+    "file": "supplies/anchor.glb",
+    "animated": false,
+    "vertices": 1410
+  },
+  {
+    "file": "architecture/shelter-1.glb",
+    "animated": false,
+    "vertices": 684
+  },
+  {
+    "file": "architecture/shelter-2.glb",
+    "animated": false,
+    "vertices": 1296
+  },
+  {
+    "file": "architecture/shelter-3.glb",
+    "animated": false,
+    "vertices": 1764
+  },
+  {
+    "file": "architecture/shelter-4.glb",
+    "animated": false,
+    "vertices": 1836
+  },
+  {
+    "file": "architecture/rift.glb",
+    "animated": false,
+    "vertices": 684
+  },
+  {
+    "file": "props/terminal-0.glb",
+    "animated": false,
+    "vertices": 2112
+  },
+  {
+    "file": "props/terminal-1.glb",
+    "animated": false,
+    "vertices": 2112
+  },
+  {
+    "file": "props/terminal-2.glb",
+    "animated": false,
+    "vertices": 2112
+  },
+  {
+    "file": "props/terminal-3.glb",
+    "animated": false,
+    "vertices": 2112
+  },
+  {
+    "file": "props/terminal-4.glb",
+    "animated": false,
+    "vertices": 2112
+  },
+  {
+    "file": "props/terminal-5.glb",
+    "animated": false,
+    "vertices": 2112
+  },
+  {
+    "file": "props/terminal-6.glb",
+    "animated": false,
+    "vertices": 2112
+  },
+  {
+    "file": "props/terminal-7.glb",
+    "animated": false,
+    "vertices": 2112
+  },
+  {
+    "file": "props/till-0.glb",
+    "animated": false,
+    "vertices": 1164
+  },
+  {
+    "file": "props/till-1.glb",
+    "animated": false,
+    "vertices": 1164
+  },
+  {
+    "file": "props/till-2.glb",
+    "animated": false,
+    "vertices": 1164
+  },
+  {
+    "file": "props/till-3.glb",
+    "animated": false,
+    "vertices": 1164
+  },
+  {
+    "file": "props/till-4.glb",
+    "animated": false,
+    "vertices": 1164
+  },
+  {
+    "file": "props/till-5.glb",
+    "animated": false,
+    "vertices": 1164
+  },
+  {
+    "file": "props/till-6.glb",
+    "animated": false,
+    "vertices": 1164
+  },
+  {
+    "file": "props/till-7.glb",
+    "animated": false,
+    "vertices": 1164
+  },
+  {
+    "file": "props/desk-0.glb",
+    "animated": false,
+    "vertices": 744
+  },
+  {
+    "file": "props/desk-1.glb",
+    "animated": false,
+    "vertices": 744
+  },
+  {
+    "file": "props/desk-2.glb",
+    "animated": false,
+    "vertices": 744
+  },
+  {
+    "file": "props/desk-3.glb",
+    "animated": false,
+    "vertices": 744
+  },
+  {
+    "file": "props/desk-4.glb",
+    "animated": false,
+    "vertices": 744
+  },
+  {
+    "file": "props/desk-5.glb",
+    "animated": false,
+    "vertices": 744
+  },
+  {
+    "file": "props/desk-6.glb",
+    "animated": false,
+    "vertices": 744
+  },
+  {
+    "file": "props/desk-7.glb",
+    "animated": false,
+    "vertices": 744
+  },
+  {
+    "file": "props/bench-0.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/bench-1.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/bench-2.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/bench-3.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/bench-4.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/bench-5.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/bench-6.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/bench-7.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/chair-0.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/chair-1.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/chair-2.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/chair-3.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/chair-4.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/chair-5.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/chair-6.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/chair-7.glb",
+    "animated": false,
+    "vertices": 648
+  },
+  {
+    "file": "props/stool-0.glb",
+    "animated": false,
+    "vertices": 420
+  },
+  {
+    "file": "props/stool-1.glb",
+    "animated": false,
+    "vertices": 420
+  },
+  {
+    "file": "props/stool-2.glb",
+    "animated": false,
+    "vertices": 420
+  },
+  {
+    "file": "props/stool-3.glb",
+    "animated": false,
+    "vertices": 420
+  },
+  {
+    "file": "props/stool-4.glb",
+    "animated": false,
+    "vertices": 420
+  },
+  {
+    "file": "props/stool-5.glb",
+    "animated": false,
+    "vertices": 420
+  },
+  {
+    "file": "props/stool-6.glb",
+    "animated": false,
+    "vertices": 420
+  },
+  {
+    "file": "props/stool-7.glb",
+    "animated": false,
+    "vertices": 420
+  },
+  {
+    "file": "props/wardBed-0.glb",
+    "animated": false,
+    "vertices": 1260
+  },
+  {
+    "file": "props/wardBed-1.glb",
+    "animated": false,
+    "vertices": 1260
+  },
+  {
+    "file": "props/wardBed-2.glb",
+    "animated": false,
+    "vertices": 1260
+  },
+  {
+    "file": "props/wardBed-3.glb",
+    "animated": false,
+    "vertices": 1260
+  },
+  {
+    "file": "props/wardBed-4.glb",
+    "animated": false,
+    "vertices": 1260
+  },
+  {
+    "file": "props/wardBed-5.glb",
+    "animated": false,
+    "vertices": 1260
+  },
+  {
+    "file": "props/wardBed-6.glb",
+    "animated": false,
+    "vertices": 1260
+  },
+  {
+    "file": "props/wardBed-7.glb",
+    "animated": false,
+    "vertices": 1260
+  },
+  {
+    "file": "props/bunks-0.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/bunks-1.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/bunks-2.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/bunks-3.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/bunks-4.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/bunks-5.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/bunks-6.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/bunks-7.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/locker-0.glb",
+    "animated": false,
+    "vertices": 540
+  },
+  {
+    "file": "props/locker-1.glb",
+    "animated": false,
+    "vertices": 540
+  },
+  {
+    "file": "props/locker-2.glb",
+    "animated": false,
+    "vertices": 540
+  },
+  {
+    "file": "props/locker-3.glb",
+    "animated": false,
+    "vertices": 540
+  },
+  {
+    "file": "props/locker-4.glb",
+    "animated": false,
+    "vertices": 540
+  },
+  {
+    "file": "props/locker-5.glb",
+    "animated": false,
+    "vertices": 540
+  },
+  {
+    "file": "props/locker-6.glb",
+    "animated": false,
+    "vertices": 540
+  },
+  {
+    "file": "props/locker-7.glb",
+    "animated": false,
+    "vertices": 540
+  },
+  {
+    "file": "props/files-0.glb",
+    "animated": true,
+    "vertices": 468
+  },
+  {
+    "file": "props/files-1.glb",
+    "animated": true,
+    "vertices": 468
+  },
+  {
+    "file": "props/files-2.glb",
+    "animated": true,
+    "vertices": 468
+  },
+  {
+    "file": "props/files-3.glb",
+    "animated": true,
+    "vertices": 468
+  },
+  {
+    "file": "props/files-4.glb",
+    "animated": true,
+    "vertices": 468
+  },
+  {
+    "file": "props/files-5.glb",
+    "animated": true,
+    "vertices": 468
+  },
+  {
+    "file": "props/files-6.glb",
+    "animated": true,
+    "vertices": 468
+  },
+  {
+    "file": "props/files-7.glb",
+    "animated": true,
+    "vertices": 468
+  },
+  {
+    "file": "props/server-0.glb",
+    "animated": false,
+    "vertices": 4128
+  },
+  {
+    "file": "props/server-1.glb",
+    "animated": false,
+    "vertices": 4128
+  },
+  {
+    "file": "props/server-2.glb",
+    "animated": false,
+    "vertices": 4128
+  },
+  {
+    "file": "props/server-3.glb",
+    "animated": false,
+    "vertices": 4128
+  },
+  {
+    "file": "props/server-4.glb",
+    "animated": false,
+    "vertices": 4128
+  },
+  {
+    "file": "props/server-5.glb",
+    "animated": false,
+    "vertices": 4128
+  },
+  {
+    "file": "props/server-6.glb",
+    "animated": false,
+    "vertices": 4128
+  },
+  {
+    "file": "props/server-7.glb",
+    "animated": false,
+    "vertices": 4128
+  },
+  {
+    "file": "props/switchboard-0.glb",
+    "animated": false,
+    "vertices": 1476
+  },
+  {
+    "file": "props/switchboard-1.glb",
+    "animated": false,
+    "vertices": 1476
+  },
+  {
+    "file": "props/switchboard-2.glb",
+    "animated": false,
+    "vertices": 1476
+  },
+  {
+    "file": "props/switchboard-3.glb",
+    "animated": false,
+    "vertices": 1476
+  },
+  {
+    "file": "props/switchboard-4.glb",
+    "animated": false,
+    "vertices": 1476
+  },
+  {
+    "file": "props/switchboard-5.glb",
+    "animated": false,
+    "vertices": 1476
+  },
+  {
+    "file": "props/switchboard-6.glb",
+    "animated": false,
+    "vertices": 1476
+  },
+  {
+    "file": "props/switchboard-7.glb",
+    "animated": false,
+    "vertices": 1476
+  },
+  {
+    "file": "props/fridge-0.glb",
+    "animated": false,
+    "vertices": 252
+  },
+  {
+    "file": "props/fridge-1.glb",
+    "animated": false,
+    "vertices": 252
+  },
+  {
+    "file": "props/fridge-2.glb",
+    "animated": false,
+    "vertices": 252
+  },
+  {
+    "file": "props/fridge-3.glb",
+    "animated": false,
+    "vertices": 252
+  },
+  {
+    "file": "props/fridge-4.glb",
+    "animated": false,
+    "vertices": 252
+  },
+  {
+    "file": "props/fridge-5.glb",
+    "animated": false,
+    "vertices": 252
+  },
+  {
+    "file": "props/fridge-6.glb",
+    "animated": false,
+    "vertices": 252
+  },
+  {
+    "file": "props/fridge-7.glb",
+    "animated": false,
+    "vertices": 252
+  },
+  {
+    "file": "props/washer-0.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/washer-1.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/washer-2.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/washer-3.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/washer-4.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/washer-5.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/washer-6.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/washer-7.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/dryer-0.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/dryer-1.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/dryer-2.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/dryer-3.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/dryer-4.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/dryer-5.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/dryer-6.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/dryer-7.glb",
+    "animated": true,
+    "vertices": 1152
+  },
+  {
+    "file": "props/vending-0.glb",
+    "animated": false,
+    "vertices": 1116
+  },
+  {
+    "file": "props/vending-1.glb",
+    "animated": false,
+    "vertices": 1116
+  },
+  {
+    "file": "props/vending-2.glb",
+    "animated": false,
+    "vertices": 1116
+  },
+  {
+    "file": "props/vending-3.glb",
+    "animated": false,
+    "vertices": 1116
+  },
+  {
+    "file": "props/vending-4.glb",
+    "animated": false,
+    "vertices": 1116
+  },
+  {
+    "file": "props/vending-5.glb",
+    "animated": false,
+    "vertices": 1116
+  },
+  {
+    "file": "props/vending-6.glb",
+    "animated": false,
+    "vertices": 1116
+  },
+  {
+    "file": "props/vending-7.glb",
+    "animated": false,
+    "vertices": 1116
+  },
+  {
+    "file": "props/bookcase-0.glb",
+    "animated": false,
+    "vertices": 1800
+  },
+  {
+    "file": "props/bookcase-1.glb",
+    "animated": false,
+    "vertices": 2160
+  },
+  {
+    "file": "props/bookcase-2.glb",
+    "animated": false,
+    "vertices": 2088
+  },
+  {
+    "file": "props/bookcase-3.glb",
+    "animated": false,
+    "vertices": 2088
+  },
+  {
+    "file": "props/bookcase-4.glb",
+    "animated": false,
+    "vertices": 2016
+  },
+  {
+    "file": "props/bookcase-5.glb",
+    "animated": false,
+    "vertices": 1944
+  },
+  {
+    "file": "props/bookcase-6.glb",
+    "animated": false,
+    "vertices": 1944
+  },
+  {
+    "file": "props/bookcase-7.glb",
+    "animated": false,
+    "vertices": 2160
+  },
+  {
+    "file": "props/stores-0.glb",
+    "animated": false,
+    "vertices": 2088
+  },
+  {
+    "file": "props/stores-1.glb",
+    "animated": false,
+    "vertices": 1800
+  },
+  {
+    "file": "props/stores-2.glb",
+    "animated": false,
+    "vertices": 2016
+  },
+  {
+    "file": "props/stores-3.glb",
+    "animated": false,
+    "vertices": 2016
+  },
+  {
+    "file": "props/stores-4.glb",
+    "animated": false,
+    "vertices": 1944
+  },
+  {
+    "file": "props/stores-5.glb",
+    "animated": false,
+    "vertices": 1872
+  },
+  {
+    "file": "props/stores-6.glb",
+    "animated": false,
+    "vertices": 2232
+  },
+  {
+    "file": "props/stores-7.glb",
+    "animated": false,
+    "vertices": 2016
+  },
+  {
+    "file": "props/pharmacy-0.glb",
+    "animated": false,
+    "vertices": 1872
+  },
+  {
+    "file": "props/pharmacy-1.glb",
+    "animated": false,
+    "vertices": 2088
+  },
+  {
+    "file": "props/pharmacy-2.glb",
+    "animated": false,
+    "vertices": 2088
+  },
+  {
+    "file": "props/pharmacy-3.glb",
+    "animated": false,
+    "vertices": 2088
+  },
+  {
+    "file": "props/pharmacy-4.glb",
+    "animated": false,
+    "vertices": 2088
+  },
+  {
+    "file": "props/pharmacy-5.glb",
+    "animated": false,
+    "vertices": 2016
+  },
+  {
+    "file": "props/pharmacy-6.glb",
+    "animated": false,
+    "vertices": 1944
+  },
+  {
+    "file": "props/pharmacy-7.glb",
+    "animated": false,
+    "vertices": 1944
+  },
+  {
+    "file": "props/trolley-0.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/trolley-1.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/trolley-2.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/trolley-3.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/trolley-4.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/trolley-5.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/trolley-6.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/trolley-7.glb",
+    "animated": false,
+    "vertices": 1368
+  },
+  {
+    "file": "props/pallet-0.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/pallet-1.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/pallet-2.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/pallet-3.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/pallet-4.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/pallet-5.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/pallet-6.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/pallet-7.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/crate-0.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/crate-1.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/crate-2.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/crate-3.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/crate-4.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/crate-5.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/crate-6.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/crate-7.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/case-0.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/case-1.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/case-2.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/case-3.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/case-4.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/case-5.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/case-6.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/case-7.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/toolbox-0.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/toolbox-1.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/toolbox-2.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/toolbox-3.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/toolbox-4.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/toolbox-5.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/toolbox-6.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/toolbox-7.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/reel-0.glb",
+    "animated": false,
+    "vertices": 2976
+  },
+  {
+    "file": "props/reel-1.glb",
+    "animated": false,
+    "vertices": 2976
+  },
+  {
+    "file": "props/reel-2.glb",
+    "animated": false,
+    "vertices": 2976
+  },
+  {
+    "file": "props/reel-3.glb",
+    "animated": false,
+    "vertices": 2976
+  },
+  {
+    "file": "props/reel-4.glb",
+    "animated": false,
+    "vertices": 2976
+  },
+  {
+    "file": "props/reel-5.glb",
+    "animated": false,
+    "vertices": 2976
+  },
+  {
+    "file": "props/reel-6.glb",
+    "animated": false,
+    "vertices": 2976
+  },
+  {
+    "file": "props/reel-7.glb",
+    "animated": false,
+    "vertices": 2976
+  },
+  {
+    "file": "props/drum-0.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/drum-1.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/drum-2.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/drum-3.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/drum-4.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/drum-5.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/drum-6.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/drum-7.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/reservoir-0.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/reservoir-1.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/reservoir-2.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/reservoir-3.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/reservoir-4.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/reservoir-5.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/reservoir-6.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/reservoir-7.glb",
+    "animated": false,
+    "vertices": 960
+  },
+  {
+    "file": "props/generator-0.glb",
+    "animated": false,
+    "vertices": 1188
+  },
+  {
+    "file": "props/generator-1.glb",
+    "animated": false,
+    "vertices": 1188
+  },
+  {
+    "file": "props/generator-2.glb",
+    "animated": false,
+    "vertices": 1188
+  },
+  {
+    "file": "props/generator-3.glb",
+    "animated": false,
+    "vertices": 1188
+  },
+  {
+    "file": "props/generator-4.glb",
+    "animated": false,
+    "vertices": 1188
+  },
+  {
+    "file": "props/generator-5.glb",
+    "animated": false,
+    "vertices": 1188
+  },
+  {
+    "file": "props/generator-6.glb",
+    "animated": false,
+    "vertices": 1188
+  },
+  {
+    "file": "props/generator-7.glb",
+    "animated": false,
+    "vertices": 1188
+  },
+  {
+    "file": "props/pump-0.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/pump-1.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/pump-2.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/pump-3.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/pump-4.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/pump-5.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/pump-6.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/pump-7.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/radiator-0.glb",
+    "animated": false,
+    "vertices": 972
+  },
+  {
+    "file": "props/radiator-1.glb",
+    "animated": false,
+    "vertices": 972
+  },
+  {
+    "file": "props/radiator-2.glb",
+    "animated": false,
+    "vertices": 972
+  },
+  {
+    "file": "props/radiator-3.glb",
+    "animated": false,
+    "vertices": 972
+  },
+  {
+    "file": "props/radiator-4.glb",
+    "animated": false,
+    "vertices": 972
+  },
+  {
+    "file": "props/radiator-5.glb",
+    "animated": false,
+    "vertices": 972
+  },
+  {
+    "file": "props/radiator-6.glb",
+    "animated": false,
+    "vertices": 972
+  },
+  {
+    "file": "props/radiator-7.glb",
+    "animated": false,
+    "vertices": 972
+  },
+  {
+    "file": "props/fan-0.glb",
+    "animated": true,
+    "vertices": 1188
+  },
+  {
+    "file": "props/fan-1.glb",
+    "animated": true,
+    "vertices": 1188
+  },
+  {
+    "file": "props/fan-2.glb",
+    "animated": true,
+    "vertices": 1188
+  },
+  {
+    "file": "props/fan-3.glb",
+    "animated": true,
+    "vertices": 1188
+  },
+  {
+    "file": "props/fan-4.glb",
+    "animated": true,
+    "vertices": 1188
+  },
+  {
+    "file": "props/fan-5.glb",
+    "animated": true,
+    "vertices": 1188
+  },
+  {
+    "file": "props/fan-6.glb",
+    "animated": true,
+    "vertices": 1188
+  },
+  {
+    "file": "props/fan-7.glb",
+    "animated": true,
+    "vertices": 1188
+  },
+  {
+    "file": "props/clock-0.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/clock-1.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/clock-2.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/clock-3.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/clock-4.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/clock-5.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/clock-6.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/clock-7.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/lamp-0.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/lamp-1.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/lamp-2.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/lamp-3.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/lamp-4.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/lamp-5.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/lamp-6.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/lamp-7.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/floorlight-0.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/floorlight-1.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/floorlight-2.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/floorlight-3.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/floorlight-4.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/floorlight-5.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/floorlight-6.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/floorlight-7.glb",
+    "animated": false,
+    "vertices": 501
+  },
+  {
+    "file": "props/plant-0.glb",
+    "animated": false,
+    "vertices": 1182
+  },
+  {
+    "file": "props/plant-1.glb",
+    "animated": false,
+    "vertices": 1182
+  },
+  {
+    "file": "props/plant-2.glb",
+    "animated": false,
+    "vertices": 1182
+  },
+  {
+    "file": "props/plant-3.glb",
+    "animated": false,
+    "vertices": 1182
+  },
+  {
+    "file": "props/plant-4.glb",
+    "animated": false,
+    "vertices": 1182
+  },
+  {
+    "file": "props/plant-5.glb",
+    "animated": false,
+    "vertices": 1182
+  },
+  {
+    "file": "props/plant-6.glb",
+    "animated": false,
+    "vertices": 1182
+  },
+  {
+    "file": "props/plant-7.glb",
+    "animated": false,
+    "vertices": 1182
+  },
+  {
+    "file": "props/fungus-0.glb",
+    "animated": false,
+    "vertices": 2283
+  },
+  {
+    "file": "props/fungus-1.glb",
+    "animated": false,
+    "vertices": 2253
+  },
+  {
+    "file": "props/fungus-2.glb",
+    "animated": false,
+    "vertices": 2331
+  },
+  {
+    "file": "props/fungus-3.glb",
+    "animated": false,
+    "vertices": 2280
+  },
+  {
+    "file": "props/fungus-4.glb",
+    "animated": false,
+    "vertices": 2256
+  },
+  {
+    "file": "props/fungus-5.glb",
+    "animated": false,
+    "vertices": 2280
+  },
+  {
+    "file": "props/fungus-6.glb",
+    "animated": false,
+    "vertices": 2256
+  },
+  {
+    "file": "props/fungus-7.glb",
+    "animated": false,
+    "vertices": 2331
+  },
+  {
+    "file": "props/bin-0.glb",
+    "animated": false,
+    "vertices": 1056
+  },
+  {
+    "file": "props/bin-1.glb",
+    "animated": false,
+    "vertices": 1056
+  },
+  {
+    "file": "props/bin-2.glb",
+    "animated": false,
+    "vertices": 1056
+  },
+  {
+    "file": "props/bin-3.glb",
+    "animated": false,
+    "vertices": 1056
+  },
+  {
+    "file": "props/bin-4.glb",
+    "animated": false,
+    "vertices": 1056
+  },
+  {
+    "file": "props/bin-5.glb",
+    "animated": false,
+    "vertices": 1056
+  },
+  {
+    "file": "props/bin-6.glb",
+    "animated": false,
+    "vertices": 1056
+  },
+  {
+    "file": "props/bin-7.glb",
+    "animated": false,
+    "vertices": 1056
+  },
+  {
+    "file": "props/barrier-0.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/barrier-1.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/barrier-2.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/barrier-3.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/barrier-4.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/barrier-5.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/barrier-6.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/barrier-7.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/sign-0.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/sign-1.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/sign-2.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/sign-3.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/sign-4.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/sign-5.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/sign-6.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/sign-7.glb",
+    "animated": false,
+    "vertices": 516
+  },
+  {
+    "file": "props/hydrant-0.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/hydrant-1.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/hydrant-2.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/hydrant-3.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/hydrant-4.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/hydrant-5.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/hydrant-6.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/hydrant-7.glb",
+    "animated": false,
+    "vertices": 1632
+  },
+  {
+    "file": "props/suitcase-0.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/suitcase-1.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/suitcase-2.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/suitcase-3.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/suitcase-4.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/suitcase-5.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/suitcase-6.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/suitcase-7.glb",
+    "animated": false,
+    "vertices": 324
+  },
+  {
+    "file": "props/tv-0.glb",
+    "animated": false,
+    "vertices": 384
+  },
+  {
+    "file": "props/tv-1.glb",
+    "animated": false,
+    "vertices": 384
+  },
+  {
+    "file": "props/tv-2.glb",
+    "animated": false,
+    "vertices": 384
+  },
+  {
+    "file": "props/tv-3.glb",
+    "animated": false,
+    "vertices": 384
+  },
+  {
+    "file": "props/tv-4.glb",
+    "animated": false,
+    "vertices": 384
+  },
+  {
+    "file": "props/tv-5.glb",
+    "animated": false,
+    "vertices": 384
+  },
+  {
+    "file": "props/tv-6.glb",
+    "animated": false,
+    "vertices": 384
+  },
+  {
+    "file": "props/tv-7.glb",
+    "animated": false,
+    "vertices": 384
+  },
+  {
+    "file": "props/couch-0.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/couch-1.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/couch-2.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/couch-3.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/couch-4.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/couch-5.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/couch-6.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/couch-7.glb",
+    "animated": false,
+    "vertices": 900
+  },
+  {
+    "file": "props/table-0.glb",
+    "animated": false,
+    "vertices": 456
+  },
+  {
+    "file": "props/table-1.glb",
+    "animated": false,
+    "vertices": 456
+  },
+  {
+    "file": "props/table-2.glb",
+    "animated": false,
+    "vertices": 456
+  },
+  {
+    "file": "props/table-3.glb",
+    "animated": false,
+    "vertices": 456
+  },
+  {
+    "file": "props/table-4.glb",
+    "animated": false,
+    "vertices": 456
+  },
+  {
+    "file": "props/table-5.glb",
+    "animated": false,
+    "vertices": 456
+  },
+  {
+    "file": "props/table-6.glb",
+    "animated": false,
+    "vertices": 456
+  },
+  {
+    "file": "props/table-7.glb",
+    "animated": false,
+    "vertices": 456
+  },
+  {
+    "file": "props/bath-0.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/bath-1.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/bath-2.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/bath-3.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/bath-4.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/bath-5.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/bath-6.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/bath-7.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/basin-0.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/basin-1.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/basin-2.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/basin-3.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/basin-4.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/basin-5.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/basin-6.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/basin-7.glb",
+    "animated": false,
+    "vertices": 780
+  },
+  {
+    "file": "props/aquarium-0.glb",
+    "animated": false,
+    "vertices": 1305
+  },
+  {
+    "file": "props/aquarium-1.glb",
+    "animated": false,
+    "vertices": 1350
+  },
+  {
+    "file": "props/aquarium-2.glb",
+    "animated": false,
+    "vertices": 1323
+  },
+  {
+    "file": "props/aquarium-3.glb",
+    "animated": false,
+    "vertices": 1332
+  },
+  {
+    "file": "props/aquarium-4.glb",
+    "animated": false,
+    "vertices": 1305
+  },
+  {
+    "file": "props/aquarium-5.glb",
+    "animated": false,
+    "vertices": 1377
+  },
+  {
+    "file": "props/aquarium-6.glb",
+    "animated": false,
+    "vertices": 1332
+  },
+  {
+    "file": "props/aquarium-7.glb",
+    "animated": false,
+    "vertices": 1377
+  },
+  {
+    "file": "props/shrine-0.glb",
+    "animated": false,
+    "vertices": 981
+  },
+  {
+    "file": "props/shrine-1.glb",
+    "animated": false,
+    "vertices": 981
+  },
+  {
+    "file": "props/shrine-2.glb",
+    "animated": false,
+    "vertices": 981
+  },
+  {
+    "file": "props/shrine-3.glb",
+    "animated": false,
+    "vertices": 981
+  },
+  {
+    "file": "props/shrine-4.glb",
+    "animated": false,
+    "vertices": 981
+  },
+  {
+    "file": "props/shrine-5.glb",
+    "animated": false,
+    "vertices": 981
+  },
+  {
+    "file": "props/shrine-6.glb",
+    "animated": false,
+    "vertices": 981
+  },
+  {
+    "file": "props/shrine-7.glb",
+    "animated": false,
+    "vertices": 981
+  }
+]
