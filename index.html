@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>ПОРОГ • Backrooms</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="screen"></canvas>
+<canvas id="hud"></canvas>
+<div id="film"></div>
+<div id="menu">
+  <header><svg width="37" height="33" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 32L20 3l18 29H22L11 14m6 18H9l12-20 8 13h-7"/></svg><span>M.E.G. <i></i> АРХИВ СЕТИ</span></header>
+  <div id="rec"><em></em> REC <span id="clock">00:00:00</span></div>
+  <main>
+    <div class="over"><span></span>BACKROOMS</div>
+    <svg id="title" viewBox="0 0 394 119" aria-label="ПОРОГ">
+      <defs><filter id="wear" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".47 .34" numOctaves="3" seed="132" result="tex"/>
+        <feColorMatrix in="tex" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -3.09" result="dust"/>
+        <feComposite operator="out" in="SourceGraphic" in2="dust"/>
+      </filter></defs>
+      <g fill="#f3eedc" fill-rule="evenodd" filter="url(#wear)">
+        <path d="M0 118V1H71V118H47V22H24V118Z"/>
+        <path id="O" d="M81 16L96 1H140L154 16V103L140 118H96L81 103ZM106 25V94L109 97H126L129 94V25L126 22H109Z"/>
+        <path d="M164 118V1H222L235 14V63L222 76H189V118ZM189 22V55H207L211 51V26L207 22Z"/>
+        <use href="#O" x="163"/>
+        <path d="M327 118V1H394V22H352V118Z"/>
+      </g>
+    </svg>
+    <nav>
+      <button class="primary" data-act="solo"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4.5 21v-2a7.5 6 0 0 1 15 0v2"/></svg><span id="soloText">Одиночная игра</span><b>→</b></button>
+      <button data-act="multi"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 4a3.5 3.5 0 0 1 0 7m2 3q4 1 4 7"/></svg>Кооператив<small>2–6</small></button>
+      <button data-act="guide"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Полевой журнал</button>
+      <button data-act="settings"><svg viewBox="0 0 24 24"><path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>Настройки</button>
+    </nav>
+  </main>
+  <div class="caption"><div class="signal" id="wave"></div><strong>УЗЕЛ 00 <i></i> ЛОББИ</strong><br><span>КАМЕРА 03 &nbsp; / &nbsp; 48.6 МГц</span></div>
+  <footer><span class="dot"></span> СИСТЕМА В СЕТИ <i></i> V.0.1.0</footer>
+</div>
+<section id="overlay" hidden><div id="panel"></div></section>
+<div id="fatal" hidden></div>
+<script src="src/world.js"></script>
+<script src="src/sim.js"></script>
+<script src="src/mesh.js"></script>
+<script src="src/art.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/sound.js"></script>
+<script src="src/main.js"></script>
+</body></html>
