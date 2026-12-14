@@ -1,6 +1,7 @@
 const Scene=(()=>{
   const {unit,zones,rng,dist}=World;
   function wall(m,x,z,w,d,h,col,id){
+    m.shadows.push([x,z,w,d]);
     m.box(x,h*.5,z,w,h,d,col,1);
     m.box(x,.082,z,w+.048,.164,d+.048,id===0?0x684722:0x3e382c);
     m.box(x,.172,z,w+.064,.03,d+.064,id===0?0xaa8443:0x57534d);
@@ -18,12 +19,14 @@ const Scene=(()=>{
     m.pose(0,0,0)
   }
   function chair(m){
+    m.shadows.push([m.x,m.z,.34,.33]);
     for(let x of [-.21,.21])for(let z of [-.2,.2])m.rod([x,.46,z],[x*1.21,.02,z*1.27],.017,0x352e22);
     m.box(0,.47,0,.525,.078,.49,0x734423);
     for(let x of [-.21,.21])m.rod([x,.43,.20],[x,.96,.29],.018,0x302a1e);
     m.box(0,.861,.29,.52,.256,.052,0x80502b)
   }
   function cabinet(m){
+    m.shadows.push([m.x,m.z,.58,.58]);
     const b=m.box.bind(m);
     b(0,.7,0,.60,1.4,.61,0x62563b,5);
     for(let i=0;i<4;i++){const y=.19+i*.34,z=i===2?.49:.32;
@@ -32,18 +35,19 @@ const Scene=(()=>{
   }
   function menu(){
     const m=new Mesh(),r=rng(404),gold=0xe6bf60;
+    m.origin=-26;m.shadows.push([3.9,-6.42,.49,.35]);
     m.box(0,-.055,0,50,.11,52,0xa37c45,2);m.box(0,3.265,0,50,.13,52,0xe6d6ae,3);
     const walls=[[-3,1,.48,10],[4.8,3,.52,8],[6.1,-3,3.1,.52],[1.18,-2.62,.65,4.35],[-1.95,-5.7,6.8,.4],
       [3.2,-9.6,6,.45],[6.3,-8.6,.59,6],[-4,-13,15,.8],[9,0,1,25],[-1.3,3.1,.62,1.2]];
     for(let [x,z,w,d] of walls)wall(m,x,z,w,d,3.2,gold,0);
     for(let i=0;i<3;i++)debris(m,r,-.66+i*1.3,.2-i*1.28,13);
-    m.pose(4.05,0,.025,-.58);cabinet(m);
-    m.pose(3.83,0,1.25,2.38);chair(m);
+    m.pose(3.52,0,-.046,.92);cabinet(m);
+    m.pose(3.79,0,1.22,2.38);chair(m);
     m.pose(.50,0,-1.23,-.33);chair(m);
     m.pose(1.05,0,-.36);m.box(.14,.41,0,.14,.245,.02,0xc3ac77);
     m.box(.14,.42,.012,.09,.045,.02,0x392c18);
-    m.pose(3.19,0,-9.27,0,1.1);Art.portal(m);
-    m.pose(3.2,.005,-6.42,Math.PI,1.15);Art.creature(m,0,1,1,false);
+    m.pose(4.34,0,-9.27,0,1.1);Art.portal(m);
+    m.pose(3.92,.005,-6.42,Math.PI,1.15);Art.creature(m,0,1,1,false);
     m.pose(0,0,0);
     for(let i=0;i<3;i++)m.wire([[4.43,3.2,-1],[4.39,2.42,-.75],[4.31,2.19+i*.08,-.57],[4.12,2.09+i*.11,-.31],[3.97,2.24+i*.2,-.18],[3.81,3.2,.21+i*.09]],.014,0x302216);
     m.wire([[4,.04,.32],[3.85,.04,.73],[3.11,.04,1],[3,.04,1.37],[3.3,.04,2.14],[3.22,.04,2.7],[2.5,.04,3.1],[2.2,.04,3.9],[2.1,.04,6.4]],.013,0x221f17);
@@ -125,6 +129,9 @@ const Scene=(()=>{
     if(s.anchor?.zone===n.id){m.pose(s.anchor.x,0,s.anchor.z);Art.item(m,'anchor')}
     if(n.bait?.until>s.time){m.pose(n.bait.x,0,n.bait.z);Art.item(m,'water')}
     for(let a of n.bases){m.pose(a.x,0,a.z);Art.shelter(m,a.level)}
+    for(let o of [...Game.local(s,p),...n.mobs.filter(a=>a.gone<=s.time),...n.items.slice().sort((a,b)=>dist(p,a)-dist(p,b))]){
+      m.shadows.push([o.x,o.z,o.type?(o.type==='radio'?.7:.45):.79,.87])
+    }
     if(p.mind<32){
       m.pose(22.4,0,25.6);Art.portal(m);
       if(Math.sin(t*.8)>.35){m.pose(p.x+Math.sin(p.yaw+.4)*4,0,p.z-Math.cos(p.yaw+.4)*4,p.yaw+Math.PI);Art.creature(m,5,t)}

@@ -1,6 +1,6 @@
 // Triangle builder. Coordinates are metres, +Y points up, local forward is -Z.
 class Mesh {
-  constructor(){this.data=[];this.pose(0,0,0)}
+  constructor(){this.shadows=[];this.data=[];this.pose(0,0,0)}
   pose(x,y,z,a=0,scale=1){this.x=x;this.y=y;this.z=z;this.c=Math.cos(a);this.s=Math.sin(a);this.scale=scale;return this}
   point([x,y,z]){return [this.x+this.scale*(x*this.c-z*this.s),this.y+y*this.scale,this.z+this.scale*(x*this.s+z*this.c)]}
   tri(a,b,c,color,mat=0){

@@ -5,7 +5,8 @@ const game=require('./src/sim.js');
 const rooms=new Map();
 const files=new Map([['/','index.html'],['/index.html','index.html'],['/style.css','style.css']]);
 for(const name of fs.readdirSync(path.join(__dirname,'src')))if(name.endsWith('.js'))files.set('/src/'+name,'src/'+name);
-const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript'};
+for(const size of [1024,2048,4096,8192]){const name='assets/textures/surface-'+size+'.jpg';files.set('/'+name,name)}
+const mime={'.jpg':'image/jpeg','.html':'text/html','.css':'text/css','.js':'text/javascript'};
 function api(url,data){
   if(!data||typeof data!=='object')return [400,{}];
   if(url==='/join'){

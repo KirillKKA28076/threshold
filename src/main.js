@@ -7,7 +7,7 @@ const empty=new Mesh();
 let sceneKey='';
 function menuFrame(t){
   const scene=sceneKey==='menu'?null:Scene.menu();sceneKey='menu';
-  engine.render({x:.03*Math.sin(t*.21),y:1.54,z:5.09,yaw:-.107+Math.sin(t*.135)*.014,pitch:-.017,fov:1.03},{...World.zones[0],light:1.22,beacon:[3.19,-9.1]},scene,empty,t);
+  engine.render({x:.03*Math.sin(t*.21),y:1.54,z:5.09,yaw:-.107+Math.sin(t*.135)*.014,pitch:-.017,fov:1.03},{...World.zones[0],light:1.22,beacon:[4.34,-8.7]},scene,empty,t,prefs.quality);
   $('clock').textContent=new Date(t*1000).toISOString().slice(11,19)
 }
 const {roles,names,zones,kinds,dist,tiers,costs,beasts,tips,unit}=World;
@@ -17,6 +17,7 @@ function read(key){try{return JSON.parse(localStorage.getItem(key))}catch{return
 function write(key,v){try{localStorage.setItem(key,JSON.stringify(v));return true}catch{return false}}
 const prefs={volume:.42,sens:1,quality:.9,bob:true,name:'Странник',...read('threshold.settings')};
 let state=null,me='solo',room=null,screenName='menu',role=0,mode='solo',yaw=0,pitch=0,keys={},queue=[],prevTime=0,lastSave=0,lastYawZone=-1,saveError=false;
+engine.setTexture(prefs.texture||0);
 const player=()=>state?.players[me];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const btn=(a,t,cl='',attrs='')=>'<button data-act="'+a+'" class="'+cl+'" '+attrs+'>'+t+'</button>';
@@ -64,11 +65,13 @@ function guide(){
 function settings(){
   show('settings','Настройки',[['volume','Громкость',0,1],['sens','Чувствительность мыши',.25,2.5],['quality','Масштаб рендера',.45,1]].map(([k,t,min,max])=>
     '<label>'+t+' <span class="stat" id="'+k+'Val">'+Math.round(prefs[k]*100)+'%</span><input type="range" id="'+k+'" min="'+min+'" max="'+max+'" step=".05" value="'+prefs[k]+'"></label>').join('')+
-    '<label>Покачивание камеры<select id="bob"><option value="1">Включено</option><option value="0">Выключено</option></select></label>'+row(back()));
+    '<label>Материалы · активно '+engine.resolution+' px<select id="texture"><option value="0">Авто</option><option value="1024">1K</option><option value="2048">2K</option><option value="4096">4K</option><option value="8192">8K · от 342 МиБ видеопамяти</option></select></label><label>Покачивание камеры<select id="bob"><option value="1">Включено</option><option value="0">Выключено</option></select></label>'+row(back()));
+  $('texture').value=prefs.texture||0;
   $('bob').value=prefs.bob?'1':'0';
   panel.querySelectorAll('input,select').forEach(el=>el.oninput=()=>{
     prefs[el.id]=el.id==='bob'?!!+el.value:+el.value;
     if($(el.id+'Val'))$(el.id+'Val').textContent=Math.round(+el.value*100)+'%';
+    if(el.id==='texture')engine.setTexture(+el.value);
     if(el.id==='volume')Sound.start(prefs.volume);
     write('threshold.settings',prefs)
   })
